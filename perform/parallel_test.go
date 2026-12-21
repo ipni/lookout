@@ -7,7 +7,7 @@ import (
 )
 
 func TestInParallelCancelDoesNotPanicOnClosedChannel(t *testing.T) {
-	for range 25 {
+	for i := 0; i < 25; i++ {
 		ctx, cancel := context.WithCancel(context.Background())
 		items := make([]int, 20)
 		for i := range items {
